@@ -1,0 +1,446 @@
+Veo la pantalla: estás en "Create new file", con el cuadro para el nombre arriba ("Nombra tu archivo...") y el editor vacío abajo. Hacé esto:
+
+1. En el campo de arriba, escribí: `index.html`
+2. En el cuadro grande de abajo (donde dice "Enter file contents here"), borrá eso y pegá todo el código que te paso acá abajo — es el de tu calculadora ya terminada, te lo doy directo para que no tengas que volver al otro chat y gastar tokens ahí:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070d">
+<title>¿Cuánto te cuestan las bajas?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#08070d;
+  --panel:rgba(19,16,30,.9);
+  --panel-solid:#13101e;
+  --field:#0c0a14;
+  --ink:#ffffff;
+  --mut:#bcb6cc;
+  --mut2:#a7a1ba;
+  --line:rgba(255,255,255,.09);
+  --edge:#7a7394;
+  --v:#7c3aed;
+  --v-d:#5b21b6;
+  --v-l:#a78bfa;
+  --v-ll:#c4b5fd;
+  --track:#231d35;
+  --bad:#fca5a5;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance;line-height:1.08;letter-spacing:-.025em}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;
+  background:
+    radial-gradient(80vmax 60vmax at 12% -10%, rgba(124,58,237,.42), transparent 62%),
+    radial-gradient(60vmax 50vmax at 105% 35%, rgba(91,33,182,.30), transparent 60%),
+    radial-gradient(70vmax 55vmax at 40% 120%, rgba(124,58,237,.26), transparent 62%),
+    linear-gradient(180deg,#08070d 0%,#0c0917 55%,#08070d 100%)}
+.glow{position:absolute;width:70vmax;height:70vmax;left:30%;top:-20vmax;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(167,139,250,.16), transparent);
+  animation:float 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes float{to{transform:translate3d(-18vmax,22vmax,0)}}
+.stars{position:absolute;left:0;top:0;will-change:transform}
+.stars::before,.stars::after{content:"";position:absolute;inset:0;background-repeat:repeat}
+.s1{width:calc(100% + 260px);height:calc(100% + 260px);animation:drift1 150s linear infinite}
+.s1::before,.s1::after{background-size:260px 260px}
+.s2{width:calc(100% + 420px);height:calc(100% + 420px);animation:drift2 210s linear infinite}
+.s2::before,.s2::after{background-size:420px 420px}
+.s3{width:calc(100% + 680px);height:calc(100% + 680px);animation:drift3 120s linear infinite}
+.s3::before,.s3::after{background-size:680px 680px}
+@keyframes drift1{to{transform:translate3d(0,-260px,0)}}
+@keyframes drift2{to{transform:translate3d(-420px,-420px,0)}}
+@keyframes drift3{to{transform:translate3d(0,-680px,0)}}
+.stars::before{animation:tw 5.5s ease-in-out infinite alternate}
+.stars::after{animation:tw 7.5s ease-in-out -3s infinite alternate}
+.s2::before{animation-duration:8.5s;animation-delay:-2s}
+.s3::before{animation-duration:4.2s}
+.s3::after{animation-duration:6.4s;animation-delay:-1s}
+@keyframes tw{0%{opacity:.25}100%{opacity:1}}
+.s1::before{background-image:radial-gradient(circle at 165px 77px,rgba(255,255,255,0.69) 0 0.8px,transparent 1.5px),radial-gradient(circle at 37px 48px,rgba(255,255,255,0.68) 0 0.8px,transparent 1.5px),radial-gradient(circle at 259px 109px,rgba(255,255,255,0.56) 0 0.8px,transparent 1.5px),radial-gradient(circle at 214px 35px,rgba(221,214,254,0.63) 0 0.8px,transparent 1.5px),radial-gradient(circle at 217px 30px,rgba(255,255,255,0.84) 0 0.8px,transparent 1.5px),radial-gradient(circle at 114px 31px,rgba(255,255,255,0.75) 0 0.8px,transparent 1.5px),radial-gradient(circle at 25px 113px,rgba(255,255,255,0.57) 0 0.8px,transparent 1.5px),radial-gradient(circle at 148px 214px,rgba(255,255,255,0.6) 0 0.8px,transparent 1.5px),radial-gradient(circle at 157px 92px,rgba(221,214,254,0.59) 0 0.8px,transparent 1.5px)}
+.s1::after{background-image:radial-gradient(circle at 96px 190px,rgba(221,214,254,0.53) 0 0.8px,transparent 1.5px),radial-gradient(circle at 32px 30px,rgba(255,255,255,0.72) 0 0.8px,transparent 1.5px),radial-gradient(circle at 218px 160px,rgba(255,255,255,0.66) 0 0.8px,transparent 1.5px),radial-gradient(circle at 185px 153px,rgba(255,255,255,0.59) 0 0.8px,transparent 1.5px),radial-gradient(circle at 124px 41px,rgba(221,214,254,0.7) 0 0.8px,transparent 1.5px),radial-gradient(circle at 253px 175px,rgba(255,255,255,0.76) 0 0.8px,transparent 1.5px),radial-gradient(circle at 37px 60px,rgba(255,255,255,0.68) 0 0.8px,transparent 1.5px),radial-gradient(circle at 175px 77px,rgba(255,255,255,0.83) 0 0.8px,transparent 1.5px),radial-gradient(circle at 20px 39px,rgba(221,214,254,0.77) 0 0.8px,transparent 1.5px)}
+.s2::before{background-image:radial-gradient(circle at 404px 418px,rgba(221,214,254,0.71) 0 1.1px,transparent 1.8px),radial-gradient(circle at 179px 304px,rgba(255,255,255,0.77) 0 1.1px,transparent 1.8px),radial-gradient(circle at 35px 47px,rgba(255,255,255,0.93) 0 1.1px,transparent 1.8px),radial-gradient(circle at 356px 340px,rgba(221,214,254,0.62) 0 1.1px,transparent 1.8px),radial-gradient(circle at 359px 158px,rgba(221,214,254,0.83) 0 1.1px,transparent 1.8px),radial-gradient(circle at 228px 145px,rgba(221,214,254,0.85) 0 1.1px,transparent 1.8px),radial-gradient(circle at 177px 11px,rgba(255,255,255,0.93) 0 1.1px,transparent 1.8px),radial-gradient(circle at 86px 312px,rgba(255,255,255,0.64) 0 1.1px,transparent 1.8px),radial-gradient(circle at 111px 393px,rgba(221,214,254,0.7) 0 1.1px,transparent 1.8px)}
+.s2::after{background-image:radial-gradient(circle at 126px 203px,rgba(255,255,255,0.69) 0 1.1px,transparent 1.8px),radial-gradient(circle at 41px 85px,rgba(221,214,254,0.71) 0 1.1px,transparent 1.8px),radial-gradient(circle at 142px 70px,rgba(221,214,254,0.84) 0 1.1px,transparent 1.8px),radial-gradient(circle at 142px 361px,rgba(255,255,255,0.7) 0 1.1px,transparent 1.8px),radial-gradient(circle at 349px 194px,rgba(255,255,255,0.89) 0 1.1px,transparent 1.8px),radial-gradient(circle at 42px 90px,rgba(221,214,254,0.6) 0 1.1px,transparent 1.8px),radial-gradient(circle at 119px 6px,rgba(221,214,254,0.72) 0 1.1px,transparent 1.8px),radial-gradient(circle at 93px 134px,rgba(255,255,255,0.65) 0 1.1px,transparent 1.8px)}
+.s3::before{background-image:radial-gradient(circle at 429px 547px,rgba(221,214,254,0.91) 0 1.5px,rgba(167,139,250,.28) 2.0px,transparent 4.5px),radial-gradient(circle at 326px 128px,rgba(221,214,254,0.95) 0 1.5px,rgba(167,139,250,.28) 2.0px,transparent 4.5px),radial-gradient(circle at 632px 670px,rgba(255,255,255,0.95) 0 1.5px,rgba(167,139,250,.28) 2.0px,transparent 4.5px),radial-gradient(circle at 467px 572px,rgba(255,255,255,0.91) 0 1.5px,rgba(167,139,250,.28) 2.0px,transparent 4.5px),radial-gradient(circle at 403px 106px,rgba(255,255,255,0.92) 0 1.5px,rgba(167,139,250,.28) 2.0px,transparent 4.5px)}
+.s3::after{background-image:radial-gradient(circle at 63px 195px,rgba(255,255,255,0.81) 0 1.4px,rgba(167,139,250,.28) 1.9px,transparent 4.199999999999999px),radial-gradient(circle at 451px 166px,rgba(221,214,254,0.82) 0 1.4px,rgba(167,139,250,.28) 1.9px,transparent 4.199999999999999px),radial-gradient(circle at 53px 104px,rgba(255,255,255,0.8) 0 1.4px,rgba(167,139,250,.28) 1.9px,transparent 4.199999999999999px),radial-gradient(circle at 549px 103px,rgba(221,214,254,0.99) 0 1.4px,rgba(167,139,250,.28) 1.9px,transparent 4.199999999999999px),radial-gradient(circle at 26px 72px,rgba(221,214,254,0.97) 0 1.4px,rgba(167,139,250,.28) 1.9px,transparent 4.199999999999999px)}
+.wrap{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.hero{text-align:center;padding:8px 4px 4px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.01em;color:#ece6ff;
+  padding:8px 14px 8px 12px;border-radius:99px;border:1px solid rgba(167,139,250,.35);background:rgba(124,58,237,.14)}
+.dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--v-l);box-shadow:0 0 12px var(--v)}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--v-l);opacity:0;animation:ping 2.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}80%,100%{transform:scale(1.6);opacity:0}}
+h1{font-size:clamp(32px,8.6vw,58px);font-weight:800;margin:20px auto 0;max-width:15ch}
+h1 em{font-style:normal;color:var(--v-l);background:linear-gradient(100deg,var(--v-ll),var(--v-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:var(--mut);margin:14px auto 0;font-size:17px;max-width:36ch}
+.layout{display:grid;gap:16px}
+.lcol{display:grid;gap:30px;align-content:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.8)}
+.form-panel{padding:20px 16px 18px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 14px}
+.ph h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.steps{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut)}
+.steps .pips{display:flex;gap:4px}
+.steps .pips i{width:18px;height:6px;border-radius:99px;background:var(--track);transition:background .3s}
+.steps .pips i.on{background:var(--v-l)}
+body.complete .steps{color:var(--v-ll)}
+form{display:grid;gap:10px}
+.f{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,150px);align-items:center;gap:12px;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 12px;transition:border-color .2s,background .2s}
+.f:focus-within{border-color:rgba(167,139,250,.55);background:rgba(124,58,237,.08)}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--mut);border:1.5px solid #4a4360;transition:.25s}
+.sn svg{display:none}
+.f.done .sn{background:var(--v);border-color:var(--v);color:#fff}
+.f.done .sn b{display:none}
+.f.done .sn svg{display:block}
+.f label{font-weight:600;font-size:16px;line-height:1.25;cursor:pointer}
+.f small{display:block;color:var(--mut2);font-weight:500;font-size:14px;margin-top:2px}
+.in{display:flex;align-items:center;gap:6px;background:var(--field);border:1.5px solid var(--edge);border-radius:14px;padding:0 12px;transition:border-color .2s,box-shadow .2s}
+.in:focus-within{border-color:var(--v-l);box-shadow:0 0 0 4px rgba(167,139,250,.22)}
+.f.bad .in{border-color:var(--bad)}
+.in input{width:100%;border:0;background:transparent;font:700 24px/1 Inter,system-ui,sans-serif;color:var(--ink);padding:12px 0;min-height:52px;text-align:right;outline:none;font-variant-numeric:tabular-nums;caret-color:var(--v-l)}
+.in input::selection{background:rgba(167,139,250,.45)}
+.in span{font-weight:700;color:var(--v-ll);font-size:18px}
+.err{color:var(--bad);font-size:15px;font-weight:600;margin:4px 4px 0;display:flex;gap:8px;align-items:flex-start}
+.err:empty{display:none}
+.err::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--bad);color:#1a0b0b;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.go{display:none;margin-top:14px;min-height:48px;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:var(--v);color:#fff;font-weight:700;text-decoration:none}
+body.pending .go{display:flex}
+.go:focus-visible{outline:3px solid var(--v-ll);outline-offset:3px}
+.res{padding:24px 20px 20px;scroll-margin-top:16px;transition:opacity .4s,border-color .6s,box-shadow .6s}
+.res.on{border-color:rgba(167,139,250,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(124,58,237,.12),0 30px 80px -30px rgba(124,58,237,.55)}
+.res .k{font-size:16px;color:var(--mut);font-weight:500}
+.big{font-size:clamp(42px,12.5vw,76px);font-weight:800;line-height:1;letter-spacing:-.035em;margin:10px 0 8px;color:#fff}
+.big b{font-weight:800;color:var(--v-ll)}
+.res:not(.on) .big,.res:not(.on) .sub strong,.res:not(.on) .t .v{color:#6f6886}
+.sub{font-size:17px;color:#fff}
+.sub strong{color:var(--v-ll)}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:22px 0 8px}
+.m{height:56px;border-radius:8px;background:var(--track);position:relative;overflow:hidden}
+.m i{position:absolute;inset:0;background:linear-gradient(180deg,var(--v-l),var(--v) 70%);transform:scaleX(0);transform-origin:left center;will-change:transform}
+.m:first-child{border-radius:10px 6px 6px 10px}
+.m:last-child{border-radius:6px 10px 10px 6px}
+.ml{display:flex;justify-content:space-between;font-size:14px;color:var(--mut2);font-weight:500}
+.cap{margin:14px 0 0;font-size:15px;color:var(--mut);min-height:3em}
+.cap strong{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.t{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:14px 14px}
+.t p{color:var(--mut);font-size:14px;font-weight:500}
+.t .v{font-size:clamp(22px,6.4vw,30px);font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.stale{opacity:.42}
+.scen{margin-top:20px;transition:opacity .4s}
+.scen-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;margin:0 auto 16px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--v-ll);padding:6px 12px;border-radius:99px;background:rgba(124,58,237,.16);border:1px solid rgba(167,139,250,.3)}
+.scen h2{font-size:clamp(26px,7vw,34px);font-weight:800;text-align:center;width:100%}
+.rec{display:grid;gap:12px}
+.r{position:relative;overflow:hidden;padding:18px 18px 18px;border-radius:22px;background:var(--panel);border:1px solid rgba(167,139,250,.32);transition:opacity .5s,border-color .5s}
+.r::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.28),transparent);pointer-events:none}
+.scen:not(.on) .r{opacity:.6;border-color:var(--line)}
+.rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;position:relative}
+.rp{font-weight:700;font-size:16px}
+.rp .n{color:var(--v-ll);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.r small{display:block;color:var(--mut2);font-size:14px;font-weight:500;margin-top:2px;position:relative}
+.rv{font-size:clamp(30px,8.5vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:12px;position:relative;color:#fff}
+.rv small{display:inline;font-size:16px;font-weight:600;color:var(--mut);margin-left:4px}
+.scen:not(.on) .rv b{color:#6f6886}
+.rv b{font-weight:800}
+.rm{margin-top:4px;color:var(--mut);font-size:15px;position:relative}
+.rm .n{color:#fff;font-weight:700}
+.bar{height:10px;background:var(--track);border-radius:99px;margin-top:14px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--v),var(--v-l));border-radius:99px;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.cta{margin-top:28px;text-align:center;border-radius:26px;padding:30px 22px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#7c3aed 0%,#6d28d9 45%,#4c1d95 100%);border:1px solid rgba(196,181,253,.35)}
+.cta h2{font-size:clamp(24px,6.5vw,32px);font-weight:800;color:#fff}
+.cta p{margin:10px auto 20px;color:#f3eeff;font-size:17px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:99px;background:#fff;color:#0a0a0a;font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{margin-top:22px;font-size:14px;color:var(--mut2);line-height:1.6;text-align:center;max-width:62ch;margin-left:auto;margin-right:auto}
+.note strong{color:#fff}
+@media (min-width:560px){
+  .rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv{font-size:clamp(28px,4.2vw,36px)}
+}
+@media (min-width:960px){
+  .wrap{max-width:1100px;padding:56px 32px 56px}
+  .layout{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
+  .lcol{position:sticky;top:32px;gap:28px}
+  .hero{text-align:left;padding:4px 0 0}
+  h1{margin-left:0;font-size:48px}
+  .lead{margin-left:0}
+  .form-panel{padding:24px 20px 22px}
+  .m{height:50px}
+  .res{padding:28px 28px 24px}
+  .big{font-size:68px}
+  .cta{margin-top:40px;padding:40px 32px}
+}
+@media (max-width:559px){
+  .f{grid-template-columns:32px minmax(0,1fr);gap:12px 12px;padding:14px}
+  .f .in{grid-column:1 / -1}
+  .in input{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow"></div><div class="stars s1"></div><div class="stars s2"></div><div class="stars s3"></div></div>
+<main class="wrap">
+  <div class="layout">
+   <div class="lcol">
+  <header class="hero">
+    <div class="brand"><span class="dot"></span>Jeremy AI</div>
+    <h1>¿Cuánto te cuestan las <em>bajas</em> de tu gimnasio?</h1>
+    <p class="lead">Rellena 3 datos y lo ves al momento.</p>
+  </header>
+    <section class="panel form-panel" aria-labelledby="t-datos">
+      <div class="ph">
+        <h2 id="t-datos">Tus datos</h2>
+        <div class="steps"><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span><span id="stepTxt">0 de 3</span></div>
+      </div>
+      <form id="f" novalidate>
+        <div class="f"><span class="sn" aria-hidden="true"><b>1</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <label for="socios">Socios actuales<small>Los que pagan hoy</small></label>
+          <div class="in"><input id="socios" inputmode="numeric" autocomplete="off" value="0" aria-describedby="err"></div></div>
+        <div class="f"><span class="sn" aria-hidden="true"><b>2</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <label for="cuota">Cuota media al mes<small>Lo que paga un socio</small></label>
+          <div class="in"><input id="cuota" inputmode="decimal" autocomplete="off" value="0" aria-describedby="err"><span>€</span></div></div>
+        <div class="f"><span class="sn" aria-hidden="true"><b>3</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <label for="bajas">Bajas al mes<small>Socios que se van</small></label>
+          <div class="in"><input id="bajas" inputmode="numeric" autocomplete="off" value="0" aria-describedby="err"></div></div>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+      <a class="go" href="#res">Ver mi resultado
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </section>
+   </div>
+    <div class="results">
+      <section class="panel res" id="res">
+        <p class="k">Con tus bajas actuales, cada año dejas de cobrar</p>
+        <p class="big n" id="rYear">—</p>
+        <p class="sub">Eso son <strong class="n" id="rMonths">—</strong> de facturación de tu gimnasio.</p>
+        <div class="year" id="year" aria-hidden="true"></div>
+        <div class="ml" aria-hidden="true"><span>Ene</span><span>Jun</span><span>Dic</span></div>
+        <p class="cap" id="cap">Completa los 3 datos para ver tu resultado.</p>
+        <div class="tiles">
+          <div class="t"><p>Pierdes al mes</p><div class="v n" id="rMonth">—</div></div>
+          <div class="t"><p>Pierdes al año</p><div class="v n" id="rYear2">—</div></div>
+        </div>
+      </section>
+      <section class="scen" id="scen" aria-labelledby="t-scen">
+        <div class="scen-head">
+          <span class="eyebrow">Escenarios de mejora</span>
+          <h2 id="t-scen">¿Y si reduces tus bajas?</h2>
+        </div>
+        <div class="rec" id="rec">
+          <article class="r" data-p="20">
+            <div class="rh"><p class="rp">Bajas <span class="n">−<span data-pp>0</span> %</span></p></div>
+            <small data-nb>Introduce tus datos para ver este escenario</small>
+            <p class="rv n"><b data-y>—</b><small>/año</small></p>
+            <p class="rm"><span class="n" data-m>—</span> al mes que vuelves a cobrar</p>
+            <div class="bar" aria-hidden="true"><i data-bar></i></div>
+          </article>
+          <article class="r" data-p="30">
+            <div class="rh"><p class="rp">Bajas <span class="n">−<span data-pp>0</span> %</span></p></div>
+            <small data-nb>Introduce tus datos para ver este escenario</small>
+            <p class="rv n"><b data-y>—</b><small>/año</small></p>
+            <p class="rm"><span class="n" data-m>—</span> al mes que vuelves a cobrar</p>
+            <div class="bar" aria-hidden="true"><i data-bar></i></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="cta">
+    <h2>¿Quieres saber cómo reducir tus bajas?</h2>
+    <p>Escríbenos y te contamos cómo lo hacemos con IA.</p>
+    <a class="btn" id="ig" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Escríbenos en Instagram</a>
+  </section>
+  <p class="note"><strong>Es una estimación.</strong> Introduce los datos de tu gimnasio. Calculamos lo que dejas de cobrar en cuotas: bajas al mes × cuota media (al mes) y ese importe × 12 (al año). Los meses de facturación comparan esa pérdida anual con lo que facturas en un mes (socios × cuota). No incluye la acumulación de bajas mes a mes, las altas nuevas, matrículas ni otros ingresos, así que la cifra real puede ser mayor.</p>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+<script>
+{
+const INSTAGRAM = "[INSTAGRAM]";
+const ig = document.getElementById('ig');
+ig.href = INSTAGRAM;
+const $ = id => document.getElementById(id);
+const year = $('year');
+year.innerHTML = Array.from({length:12}, () => '<div class="m"><i></i></div>').join('');
+const blocks = [...year.querySelectorAll('i')];
+const eur = c => {
+  const whole = c % 100 === 0;
+  return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:whole?0:2,maximumFractionDigits:whole?0:2,useGrouping:'always'}).format(c/100);
+};
+const num = (x,d=0) => new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(x);
+const parse = v => { v = String(v).trim().replace(/\s|€/g,''); if (/,/.test(v)) v = v.replace(/\./g,'').replace(',','.'); return v === '' ? NaN : Number(v); };
+const IDS = ['socios','cuota','bajas'];
+const touched = {socios:false, cuota:false, bajas:false};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const r100 = c => Math.round(c/100)*100;
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const cards = [...document.querySelectorAll('.r')].map(el => ({
+  p:+el.dataset.p, pp:el.querySelector('[data-pp]'), nb:el.querySelector('[data-nb]'),
+  y:el.querySelector('[data-y]'), m:el.querySelector('[data-m]'), bar:el.querySelector('[data-bar]')
+}));
+let data = null;
+const G = {
+  main:{el:$('res'),  on:false, cur:{anoC:0, mesC:0, meses:0}, raf:0},
+  scen:{el:$('scen'), on:false, cur:{anoC:0, mesC:0, pf:0},    raf:0}
+};
+const R = {
+  main(v, fin){
+    const d = data;
+    if (fin){
+      $('rYear').innerHTML = '<b>' + eur(d.anoC) + '</b>';
+      $('rYear2').textContent = eur(d.anoC);
+      $('rMonth').textContent = eur(d.mesC);
+      $('rMonths').textContent = d.mTxt;
+      $('cap').innerHTML = d.cap;
+      $('live').textContent = 'Cada año dejas de cobrar ' + eur(d.anoC) + ' (' + eur(d.mesC) + ' al mes). Si reduces tus bajas un 20 %, recuperas ' + eur(d.rec[0].recC) + ' al año; con un 30 %, ' + eur(d.rec[1].recC) + ' al año.';
+    } else {
+      $('rYear').innerHTML = '<b>' + eur(r100(v.anoC)) + '</b>';
+      $('rYear2').textContent = eur(r100(v.anoC));
+      $('rMonth').textContent = eur(r100(v.mesC));
+      $('rMonths').textContent = num(v.meses, 1) + ' meses';
+    }
+    const shade = Math.min(fin ? d.meses : v.meses, 12);
+    blocks.forEach((b,i) => b.style.transform = 'scaleX(' + Math.max(0, Math.min(1, shade - i)) + ')');
+  },
+  scen(v, fin){
+    const d = data;
+    d.rec.forEach((r,i) => {
+      const c = cards[i];
+      c.pp.textContent = num(Math.round(r.p * v.pf));
+      c.y.textContent = '+' + (fin ? eur(r.recC) : eur(r100(v.anoC * r.p / 100)));
+      c.m.textContent = '+' + (fin ? eur(r.recMesC) : eur(r100(v.mesC * r.p / 100)));
+      c.bar.style.transform = 'scaleX(' + (r.p / 100 * v.pf) + ')';
+    });
+  }
+};
+function tween(k, to, dur, ease){
+  const g = G[k];
+  cancelAnimationFrame(g.raf);
+  if (reduceMotion.matches) dur = 0;
+  if (k === 'scen') data.rec.forEach((r,i) => cards[i].nb.textContent = 'De ' + num(data.bajas) + ' a ' + r.nbTxt + ' bajas al mes');
+  if (k === 'main' && g.done) $('cap').innerHTML = data.cap;
+  const from = {...g.cur}, t0 = performance.now();
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const e = ease(t);
+    for (const key in to) g.cur[key] = from[key] + (to[key] - from[key]) * e;
+    if (t === 1){ g.cur = {...to}; g.done = true; R[k](g.cur, true); return; }
+    R[k](g.cur, false);
+    g.raf = requestAnimationFrame(step);
+  };
+  if (!dur) step(t0); else g.raf = requestAnimationFrame(step);
+}
+const target = k => k === 'main'
+  ? {anoC:data.anoC, mesC:data.mesC, meses:data.meses}
+  : {anoC:data.anoC, mesC:data.mesC, pf:1};
+function reveal(k){
+  const g = G[k];
+  g.on = true;
+  g.el.classList.add('on');
+  if (k === 'main'){ $('cap').textContent = 'Calculando tu resultado…'; document.body.classList.remove('pending'); }
+  tween(k, target(k), 1500, easeIO);
+}
+const inView = el => {
+  const r = el.getBoundingClientRect(), h = innerHeight;
+  return Math.min(r.bottom, h) - Math.max(r.top, 0) >= Math.min(r.height, h) * 0.3;
+};
+let complete = false;
+function calc(){
+  const socios = parse($('socios').value), cuota = parse($('cuota').value), bajas = parse($('bajas').value);
+  const okS = socios > 0 && Number.isInteger(socios);
+  const okC = cuota > 0;
+  const okB = bajas >= 0 && Number.isInteger(bajas);
+  const errs = [];
+  if (!okS) errs.push(['socios', 'Pon un número de socios entero mayor que 0.']);
+  if (!okC) errs.push(['cuota', 'Pon una cuota media mayor que 0 €.']);
+  if (!okB) errs.push(['bajas', 'Pon un número de bajas entero (0 o más).']);
+  else if (okS && bajas > socios) errs.push(['bajas', 'Las bajas al mes no pueden ser más que tus socios.']);
+  const bad = new Set(errs.map(e => e[0]));
+  let nDone = 0;
+  IDS.forEach(id => {
+    const box = $(id).closest('.f'), isBad = touched[id] && bad.has(id), isDone = touched[id] && !bad.has(id);
+    box.classList.toggle('bad', isBad);
+    box.classList.toggle('done', isDone);
+    $(id).setAttribute('aria-invalid', isBad ? 'true' : 'false');
+    if (isDone) nDone++;
+  });
+  const shown = errs.find(e => touched[e[0]]);
+  $('err').textContent = shown ? shown[1] : '';
+  document.querySelectorAll('.pips i').forEach((p,i) => p.classList.toggle('on', i < nDone));
+  complete = errs.length === 0 && IDS.every(id => touched[id]);
+  document.body.classList.toggle('complete', complete);
+  $('stepTxt').textContent = complete ? 'Listo' : nDone + ' de 3';
+  G.main.el.classList.toggle('stale', !complete && G.main.on);
+  G.scen.el.classList.toggle('stale', !complete && G.scen.on);
+  if (!complete) { document.body.classList.remove('pending'); return; }
+  const cuotaC = Math.round(cuota*100);
+  const mesC = bajas * cuotaC;
+  const anoC = mesC * 12;
+  const factMesC = socios * cuotaC;
+  const meses = anoC / factMesC;
+  const mTxt = meses === 0 ? '0 meses' : (meses < 0.1 ? 'menos de 0,1 meses' : num(meses, Number.isInteger(meses)?0:1) + (Math.round(meses*10)/10 === 1 ? ' mes' : ' meses'));
+  const pct = bajas / socios * 100;
+  const cap = meses >= 12
+    ? 'Pierdes al año <strong>más de lo que facturas en 12 meses</strong>.'
+    : 'Cada mes se va el <strong class="n">' + num(pct, Number.isInteger(pct)?0:1) + ' %</strong> de tus socios. En violeta, la parte del año que trabajas para cubrir esas bajas.';
+  const rec = [20,30].map(p => {
+    const recC = anoC * p / 100;
+    const recMesC = mesC * p / 100;
+    const nb = bajas * (1 - p/100);
+    const nbTxt = num(nb, Number.isInteger(nb)?0:1);
+    return {p, recC:Math.round(recC), recMesC:Math.round(recMesC), nbTxt};
+  });
+  data = {bajas, mesC, anoC, meses, mTxt, cap, rec};
+  for (const k of ['main','scen']){
+    const g = G[k];
+    if (g.on) tween(k, target(k), 650, easeOut);
+    else if (inView(g.el)) reveal(k);
+  }
+  document.body.classList.toggle('pending', !G.main.on);
+}
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const k = en.target === G.main.el ? 'main' : 'scen';
+    if (en.isIntersecting && complete && data && !G[k].on) reveal(k);
+  }), {threshold:[0.3]});
+  io.observe(G.main.el); io.observe(G.scen.el);
+}
+let timer = 0;
+IDS.forEach(id => {
+  const el = $(id);
+  el.addEventListener('input', () => { touched[id] = true; clearTimeout(timer); timer = setTimeout(calc, 220); });
+  const sel = () => { try { el.select(); } catch(_){} };
+  el.addEventListener('focus', () => setTimeout(sel, 0));
+  el.addEventListener('click', () => { if (el.value.trim() === '0') sel(); });
+  el.addEventListener('blur', () => { if (touched[id]) { clearTimeout(timer); calc(); } });
+});
+$('f').addEventListener('submit', ev => ev.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>
+```
+
+Pegalo entero en el editor y abajo tocá el botón verde **"Confirmar cambios..."** (commit). Avisame cuando esté.
